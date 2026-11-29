@@ -112,10 +112,18 @@ def get_data_dir() -> Path:
     if env_dir:
         candidates.append(Path(env_dir))
     candidates.append(Path.home() / ".grok" / "actiongate-ifc")
-    candidates.append(Path(tempfile.gettempdir()) / "actiongate_ifc_state")
+    candidates.append(Path(tempfile.gettempdir()) / f"actiongate_ifc_state_{os.getuid()}")
     for cand in candidates:
         try:
             cand.mkdir(parents=True, exist_ok=True)
+            try:
+                os.chmod(cand, 0o700)
+            except OSError:
+                pass
+            try:
+                os.chmod(cand, 0o700)
+            except OSError:
+                pass
             probe = cand / ".write_probe"
             probe.write_text("ok", encoding="utf-8")
             probe.unlink(missing_ok=True)
@@ -238,6 +246,8 @@ def get_protected_self_roots() -> list[str]:
             roots.append(os.path.realpath(os.path.expanduser(val)))
     roots.append(os.path.realpath(os.path.expanduser("~/.grok/hooks")))
     roots.append(os.path.realpath(os.path.expanduser("~/.grok/actiongate-ifc")))
+    roots.append(os.path.realpath(str(Path(tempfile.gettempdir()) / f"actiongate_ifc_state_{os.getuid()}")))
+    roots.append(os.path.realpath(str(Path(tempfile.gettempdir()) / f"actiongate_ifc_state_{os.getuid()}")))
     return [r for r in roots if r]
 
 

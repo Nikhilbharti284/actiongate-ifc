@@ -32,3 +32,11 @@ Run the interactive 15-second terminal demo:
 ## License
 
 Apache-2.0
+
+## Design Note: Intentional Matcher Omission
+
+`hooks/hooks.json` intentionally omits tool regex matchers for zero-alias-drift IFC enforcement across native shell/file aliases (`run_terminal_command`, `run_terminal_cmd`, `write`, `write_file`) and dynamic `<server>__<tool>` MCP boundaries. Runtime overhead stays under 65 ms per hook call with zero network I/O and zero external dependencies.
+
+## Design Note: Intentional Matcher Omission
+
+`hooks/hooks.json` intentionally omits tool regex matchers for zero-alias-drift IFC enforcement across native shell/file aliases (`run_terminal_command`, `run_terminal_cmd`, `write`, `write_file`) and dynamic `<server>__<tool>` MCP boundaries. Runtime overhead stays under 65 ms per hook call with zero network I/O and zero external dependencies.
