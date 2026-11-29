@@ -1,7 +1,7 @@
 {
   "name": "actiongate-ifc",
-  "version": "1.0.0",
-  "description": "Zero-dependency Taint-Tracking Information-Flow Control (IFC) security firewall for Grok Build. Tracks untrusted session inputs, de-obfuscates Base64/hex/shell payloads, and blocks exfiltration sinks in PreToolUse.",
+  "version": "0.2.0",
+  "description": "Deterministic Information-Flow Control (IFC) taint-tracking firewall for Grok Build. Tracks untrusted session inputs, de-obfuscates Base64/hex/shell payloads, prevents ledger tampering, and fails closed on exfiltration sinks in PreToolUse.",
   "author": {
     "name": "Nikhil Bharti",
     "url": "https://github.com/Nikhilbharti284"
@@ -9,5 +9,5 @@
   "homepage": "https://github.com/Nikhilbharti284/actiongate-ifc",
   "repository": "https://github.com/Nikhilbharti284/actiongate-ifc",
   "license": "Apache-2.0",
-  "hooks": "hooks/hooks.json"
+  "hooks": "./hooks/hooks.json"
 }

@@ -2,7 +2,6 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "run_terminal_command|read_file|write_file|search_replace|web_fetch|web_search|mcp__.*|Bash|Read|Write|Edit",
         "hooks": [
           {
             "type": "command",
@@ -14,7 +13,6 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "read_file|grep|web_fetch|web_search|run_terminal_command|mcp__.*|Read|Grep|WebFetch|WebSearch|Bash",
         "hooks": [
           {
             "type": "command",
