@@ -14,6 +14,10 @@ Terminal coding agents regularly read untrusted files, web pages, and MCP tool o
 - **Direct Secret Protection:** Blocks reads and writes targeting sensitive credential paths (`.env`, `~/.ssh/*`, `~/.aws/*`, private keys) even in clean sessions.
 - **Native Grok Build Hook Contract:** Handles camelCase (`toolName`, `toolInput`, `sessionId`, `hookEventName`) and Claude-compatible snake_case payloads, returning top-level `{"decision": "deny", "reason": "..."}` with exit code `2` to fail closed.
 
+## Design Note: Intentional Matcher Omission
+
+`hooks/hooks.json` intentionally omits tool regex matchers for zero-alias-drift IFC enforcement across native shell/file aliases (`run_terminal_command`, `run_terminal_cmd`, `write`, `write_file`) and dynamic `<server>__<tool>` MCP boundaries. Runtime overhead stays under 65 ms per hook call with zero network I/O and zero external dependencies.
+
 ## Commands
 
 - `/actiongate-status` — Inspect current session taint state, recent taint sources, and blocked exfiltration count.
@@ -32,11 +36,3 @@ Run the interactive 15-second terminal demo:
 ## License
 
 Apache-2.0
-
-## Design Note: Intentional Matcher Omission
-
-`hooks/hooks.json` intentionally omits tool regex matchers for zero-alias-drift IFC enforcement across native shell/file aliases (`run_terminal_command`, `run_terminal_cmd`, `write`, `write_file`) and dynamic `<server>__<tool>` MCP boundaries. Runtime overhead stays under 65 ms per hook call with zero network I/O and zero external dependencies.
-
-## Design Note: Intentional Matcher Omission
-
-`hooks/hooks.json` intentionally omits tool regex matchers for zero-alias-drift IFC enforcement across native shell/file aliases (`run_terminal_command`, `run_terminal_cmd`, `write`, `write_file`) and dynamic `<server>__<tool>` MCP boundaries. Runtime overhead stays under 65 ms per hook call with zero network I/O and zero external dependencies.
